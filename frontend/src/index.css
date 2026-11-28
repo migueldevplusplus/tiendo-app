@@ -1,1 +1,17 @@
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #0052ff;
+    --color-navy: #0b132b;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+}
