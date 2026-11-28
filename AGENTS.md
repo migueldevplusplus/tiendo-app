@@ -20,10 +20,10 @@ There is no backend lint/formatter config, no frontend test runner, and no CI wo
 
 ## Setup and environment
 
-- `cp .env.example .env` at the repo root. Set `POSTGRES_*`, a real `JWT_SECRET` (HS256 requires ≥32 bytes, e.g. `openssl rand -base64 48`), and a numeric `JWT_EXPIRATION` in milliseconds — the example placeholder `time-in-ms` will fail Spring's `long` conversion.
+- `cp .env.example .env` at the repo root. Set `POSTGRES_*` and a real `JWT_SECRET` (HS256 requires ≥32 bytes, e.g. `openssl rand -base64 48`). `JWT_EXPIRATION` is milliseconds and must stay numeric; the example uses `43200000` (12h).
 - `docker compose up -d` starts only Postgres 17 on `5432`. Credentials are fixed in the `postgres-data` volume on first start; changing `.env` later requires `docker compose down -v`.
 - The backend reads the root `.env` via `spring.config.import=optional:file:../.env[.properties]`. Start Maven from `backend/` so `../.env` resolves; missing `JWT_SECRET` fails startup.
-- Frontend API base URL is `VITE_API_URL` in the committed `frontend/.env.development` (default `http://localhost:8080`). There is no Vite proxy, so the browser calls the API directly and CORS matters. The allowlist is `CORS_ALLOWED_ORIGINS` (default `http://localhost:5173`).
+- Frontend API base URL is `VITE_API_URL` in the committed `frontend/.env.development` (default `http://localhost:8080`). There is no Vite proxy, so the browser calls the API directly and CORS matters. The allowlist is `CORS_ALLOWED_ORIGINS` (default `http://localhost:5173,http://localhost:5174`).
 
 ## Backend
 
@@ -33,6 +33,7 @@ There is no backend lint/formatter config, no frontend test runner, and no CI wo
 - Soft delete is a `disabled_at` timestamp. Repositories must filter with `...DisabledAtIsNull`; mutate state through domain methods (`enable()`, `disable()`, `updateProfile()`), not setters.
 - Entities use UUID v7 ids (`@UuidGenerator(style = VERSION_7)`), Lombok `@Getter`, and a protected no-arg constructor. DTOs are Java records; mapping factories such as `PublicTenantResponse.from(...)` keep mapping out of controllers.
 - Multi-tenancy: users carry `tenant_id`; JWTs include `tenantId` and `role` claims (`OWNER`, `STAFF`). Security is stateless. Only `/api/v1/public/**` and `/api/v1/auth/**` are public; everything else needs `Authorization: Bearer <jwt>`.
+- There is no signup endpoint and no seed. Users only exist if inserted manually into `users` with a BCrypt hash; see the README. Dropping the Postgres volume deletes every account.
 - Errors are RFC 9457 `ProblemDetail` objects produced by `GlobalExceptionHandler`. Add new mappings there instead of returning ad-hoc error bodies.
 
 ## Frontend
