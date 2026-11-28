@@ -29,9 +29,9 @@ export default function StorePage(){
 
     return (
         <>
-            {status === 'not-found' && <h1>Store not found...</h1>}
-            {status === 'error' && <h1>Request failed...</h1>}
-            {status === 'loading' && <h1>Loading...</h1>}
+            {status === 'not-found' && <h1>Tienda no encontrada...</h1>}
+            {status === 'error' && <h1>No se pudo cargar la tienda...</h1>}
+            {status === 'loading' && <h1>Cargando...</h1>}
             {status === 'success' &&
                 <>
                     <h1>{tenant?.name}</h1>

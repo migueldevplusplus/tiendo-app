@@ -6,6 +6,9 @@ Multi-tenant ordering system for restaurants. Each restaurant gets a public menu
 - Backend: Java 21, Spring Boot 4.1, PostgreSQL, Flyway
 - Frontend: React, Vite, TypeScript
 
+## Design
+Brand guidelines, colors, typography and logo rules live in [`docs/brand.md`](docs/brand.md). Source design files are in `brand/`.
+
 ## Run
 ```
 cp .env.example .env        # then set a password in .env
