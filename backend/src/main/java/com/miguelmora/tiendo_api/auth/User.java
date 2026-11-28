@@ -1,4 +1,4 @@
-package com.miguelmora.tiendo_api.user;
+package com.miguelmora.tiendo_api.auth;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
