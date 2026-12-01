@@ -77,8 +77,8 @@ public class Product {
 
     public Product(UUID tenantId, Category category, String name) {
         this.tenantId = tenantId;
-        this.category = category;
         this.name = name;
+        moveTo(category);
     }
 
     public boolean isActive() {
@@ -102,7 +102,16 @@ public class Product {
     }
 
     public void moveTo(Category category) {
+        if (this.category == category) {
+            return;
+        }
+        if (this.category != null) {
+            this.category.removeFromProducts(this);
+        }
         this.category = category;
+        if (category != null) {
+            category.addToProducts(this);
+        }
     }
 
     public void addVariant(ProductVariant variant) {

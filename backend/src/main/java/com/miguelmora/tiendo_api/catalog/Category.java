@@ -4,6 +4,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -13,6 +15,8 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.OffsetDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Getter
@@ -34,6 +38,10 @@ public class Category {
 
     @Column(name = "sort_order", nullable = false)
     private int sortOrder;
+
+    @OneToMany(mappedBy = "category")
+    @OrderBy("name ASC")
+    private Set<Product> products = new HashSet<>();
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false, nullable = false)
@@ -71,5 +79,13 @@ public class Category {
 
     public void updateSortOrder(int sortOrder) {
         this.sortOrder = sortOrder;
+    }
+
+    void addToProducts(Product product) {
+        products.add(product);
+    }
+
+    void removeFromProducts(Product product) {
+        products.remove(product);
     }
 }
